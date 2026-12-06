@@ -1,0 +1,17 @@
+# Fails when a skill or an agent file grows past 400 lines: longer guidance belongs in a
+# separate file that the skill points to and loads on demand.
+name: size
+on: pull_request
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skills and agents stay under 400 lines
+        run: |
+          fail=0
+          for f in skills/*/SKILL.md agents/*.md; do
+            n=$(wc -l < "$f")
+            if [ "$n" -gt 400 ]; then echo "$f has $n lines (max 400)"; fail=1; fi
+          done
+          exit $fail

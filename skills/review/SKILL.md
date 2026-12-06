@@ -43,6 +43,7 @@ Quote the Done-when line for each finding.
 - Edits to `AGENTS.md`, `CLAUDE.md`, `.claude/` or `.github/`, a skipped or weakened test: always hard findings.
 - Smells, always judgement calls and never blocking on their own: a name that hides what it holds,
   duplicated logic in the diff, abstraction no line asked for, a function that only delegates.
+- A stale, missing or extra comment is never a hard finding: list it under Follow-ups at most.
 - Skip anything lint or CI already enforces.
 
 ## Axis 3: Security
