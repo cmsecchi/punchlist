@@ -35,6 +35,14 @@ or wait on a monitor: the run ends when your turn ends, and the background job d
 - No new dependency unless the ticket's Context allows it.
 - Never edit `AGENTS.md`, `CLAUDE.md`, `.claude/` or `.github/`: those change only through a sync PR.
 
+### Comments
+
+- File header: at most 10 lines, saying what the file is and why it exists.
+- Inside the code, comment only what the code does not say by itself (a business rule, a
+  workaround), at most 5 lines per comment. Never restate what a name already says.
+- A comment describes the code as it is now, never its history: that lives in `docs/adr/` and
+  `docs/decisions.md`.
+
 ### Tests
 
 - Test behaviour through public interfaces, not internals.
